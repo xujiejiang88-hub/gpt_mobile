@@ -11,6 +11,11 @@ object ModelConstants {
     const val GROQ_DEFAULT_MODEL = "openai/gpt-oss-120b"
     const val OLLAMA_DEFAULT_MODEL = "gpt-oss"
 
+    // Text model ids from https://docs.x.ai/developers/models (docs.x.ai, December 2026).
+    // grok-4.7 is the documented recommendation for chat and code. Image, video, and voice
+    // models are omitted because this client sends chat completions. The id stays editable.
+    const val XAI_DEFAULT_MODEL = "grok-4.7"
+
     // OpenRouter has no unsuffixed alias; only the explicit tier slugs are served.
     const val OPENROUTER_DEFAULT_MODEL = "openai/gpt-5.6-sol"
 
@@ -19,11 +24,20 @@ object ModelConstants {
     val googleModels = linkedSetOf(GOOGLE_DEFAULT_MODEL, "gemini-3.1-pro-preview", "gemini-3-flash-preview", "gemini-2.5-flash")
     val groqModels = linkedSetOf(GROQ_DEFAULT_MODEL, "openai/gpt-oss-20b", "qwen/qwen3.6-27b", "llama-3.3-70b-versatile")
     val ollamaModels = linkedSetOf(OLLAMA_DEFAULT_MODEL)
+    val xaiModels = linkedSetOf(
+        XAI_DEFAULT_MODEL,
+        "grok-4.6",
+        "grok-4.5",
+        "grok-4.3",
+        "grok-4.20-0309-reasoning",
+        "grok-4.20-0309-non-reasoning"
+    )
 
     const val OPENAI_API_URL = "https://api.openai.com/v1/"
     const val ANTHROPIC_API_URL = "https://api.anthropic.com/v1/"
     const val GOOGLE_API_URL = "https://generativelanguage.googleapis.com/"
     const val GROQ_API_URL = "https://api.groq.com/openai/v1/"
+    const val XAI_API_URL = "https://api.x.ai/v1/"
     const val OPENROUTER_API_URL = "https://openrouter.ai/api/v1/"
     const val OLLAMA_API_URL = "http://localhost:11434/v1/"
 
@@ -40,6 +54,7 @@ object ModelConstants {
         "https://api.anthropic.com", "https://api.anthropic.com/" -> ANTHROPIC_API_URL
         "https://generativelanguage.googleapis.com", "https://generativelanguage.googleapis.com/" -> GOOGLE_API_URL
         "https://api.groq.com/openai", "https://api.groq.com/openai/" -> GROQ_API_URL
+        "https://api.x.ai", "https://api.x.ai/", "https://api.x.ai/v1" -> XAI_API_URL
         "https://openrouter.ai/api", "https://openrouter.ai/api/" -> OPENROUTER_API_URL
         "http://localhost:11434", "http://localhost:11434/" -> OLLAMA_API_URL
         else -> apiUrl
@@ -50,6 +65,7 @@ object ModelConstants {
         ClientType.ANTHROPIC -> "Anthropic"
         ClientType.GOOGLE -> "Google"
         ClientType.GROQ -> "Groq"
+        ClientType.XAI -> "Grok"
         ClientType.OLLAMA -> "Ollama"
         ClientType.OPENROUTER -> "OpenRouter"
         ClientType.CUSTOM -> ""
@@ -61,6 +77,7 @@ object ModelConstants {
         ClientType.ANTHROPIC -> ANTHROPIC_API_URL
         ClientType.GOOGLE -> GOOGLE_API_URL
         ClientType.GROQ -> GROQ_API_URL
+        ClientType.XAI -> XAI_API_URL
         ClientType.OLLAMA -> OLLAMA_API_URL
         ClientType.OPENROUTER -> OPENROUTER_API_URL
         ClientType.CUSTOM -> ""
@@ -72,6 +89,7 @@ object ModelConstants {
         ClientType.ANTHROPIC -> ANTHROPIC_DEFAULT_MODEL
         ClientType.GOOGLE -> GOOGLE_DEFAULT_MODEL
         ClientType.GROQ -> GROQ_DEFAULT_MODEL
+        ClientType.XAI -> XAI_DEFAULT_MODEL
         ClientType.OLLAMA -> OLLAMA_DEFAULT_MODEL
         ClientType.OPENROUTER -> OPENROUTER_DEFAULT_MODEL
         ClientType.CUSTOM -> ""

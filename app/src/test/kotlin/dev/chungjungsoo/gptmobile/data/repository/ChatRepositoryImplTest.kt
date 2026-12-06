@@ -1,6 +1,7 @@
 package dev.chungjungsoo.gptmobile.data.repository
 
 import android.content.ContextWrapper
+import dev.chungjungsoo.gptmobile.data.ModelConstants
 import dev.chungjungsoo.gptmobile.data.agent.provider.LiteRtLmAdapter
 import dev.chungjungsoo.gptmobile.data.agent.tool.AgentToolResolver
 import dev.chungjungsoo.gptmobile.data.agent.tool.McpClientManager
@@ -487,6 +488,65 @@ class ChatRepositoryImplTest {
     }
 
     @Test
+    fun `xai grok streams openai compatible chat completions with the edited model id`() = runBlocking {
+        val openAIAPI = RecordingOpenAIAPI(
+            ArrayDeque(
+                listOf(
+                    flowOf(
+                        ChatCompletionChunk(
+                            choices = listOf(
+                                Choice(
+                                    index = 0,
+                                    delta = Delta(content = "Hello from Grok")
+                                )
+                            )
+                        )
+                    )
+                )
+            )
+        )
+        val groqAPI = FakeGroqAPI(emptyFlow())
+        val repository = createRepository(groqAPI = groqAPI, openAIAPI = openAIAPI)
+
+        val states = repository.completeChat(
+            userMessages = listOf(MessageV2(content = "Hi", platformType = null)),
+            assistantMessages = emptyList(),
+            platform = PlatformV2(
+                uid = "xai-platform",
+                name = "Grok",
+                compatibleType = ClientType.XAI,
+                enabled = true,
+                apiUrl = ModelConstants.XAI_API_URL,
+                token = "xai-test-key",
+                model = "grok-4.6",
+                stream = true,
+                reasoning = true,
+                reasoningLevel = "HIGH"
+            ),
+            runId = "xai-run"
+        ).toList()
+
+        assertEquals(
+            listOf(
+                ApiState.Loading,
+                ApiState.Success("Hello from Grok"),
+                ApiState.Done
+            ),
+            states
+        )
+        assertEquals(1, openAIAPI.streamChatCompletionCalls)
+        assertEquals(0, openAIAPI.streamResponsesCalls)
+        assertEquals(0, groqAPI.streamCalls)
+        val request = openAIAPI.requests.single()
+        assertEquals("grok-4.6", request.model)
+        assertTrue(request.stream)
+        assertEquals("high", request.reasoningEffort)
+        val config = openAIAPI.configs.single()
+        assertEquals(ModelConstants.XAI_API_URL, config.apiUrl)
+        assertEquals("xai-test-key", config.token)
+    }
+
+    @Test
     fun `complete chat executes assigned web search and persists its trace`() = runBlocking {
         val connection = ToolConnection(
             connectionUid = "search-1",
@@ -709,7 +769,9 @@ class ChatRepositoryImplTest {
         private val chatRounds: ArrayDeque<Flow<ChatCompletionChunk>> = ArrayDeque()
     ) : OpenAIAPI {
         var streamChatCompletionCalls = 0
+        var streamResponsesCalls = 0
         val requests = mutableListOf<ChatCompletionRequest>()
+        val configs = mutableListOf<ProviderRequestConfig>()
 
         override fun streamChatCompletion(
             request: ChatCompletionRequest,
@@ -718,6 +780,7 @@ class ChatRepositoryImplTest {
         ): Flow<ChatCompletionChunk> {
             streamChatCompletionCalls += 1
             requests += request
+            configs += config
             return chatRounds.removeFirstOrNull() ?: emptyFlow()
         }
 
@@ -725,7 +788,10 @@ class ChatRepositoryImplTest {
             request: ResponsesRequest,
             timeoutSeconds: Int,
             config: ProviderRequestConfig
-        ): Flow<ResponsesStreamEvent> = emptyFlow()
+        ): Flow<ResponsesStreamEvent> {
+            streamResponsesCalls += 1
+            return emptyFlow()
+        }
 
         override suspend fun uploadFile(
             filePath: String,

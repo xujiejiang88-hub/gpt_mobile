@@ -590,7 +590,8 @@ object ChatDatabaseV2Migrations {
         ClientType.CUSTOM.name,
         ClientType.GROQ.name,
         ClientType.OLLAMA.name,
-        ClientType.OPENROUTER.name
+        ClientType.OPENROUTER.name,
+        ClientType.XAI.name
     )
 
     private fun String.hasV1Segment(): Boolean = trimEnd('/')

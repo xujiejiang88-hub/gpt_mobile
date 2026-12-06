@@ -41,12 +41,13 @@
     - OpenAI GPT
     - Anthropic Claude
     - Google Gemini
+    - xAI Grok
     - Groq
     - Ollama
   - Can customize temperature, top p (Nucleus sampling), and system prompt
   - Custom API URLs, Custom Models are also supported
 - **Optional agent tools per provider profile**
-  - Native tool calling with OpenAI, OpenAI-compatible/Groq, Anthropic, and Gemini
+  - Native tool calling with OpenAI, OpenAI-compatible providers (including Groq and xAI Grok), Anthropic, and Gemini
   - Firecrawl, Perplexity, or Exa web search and hardened URL reading
   - MCP Streamable HTTP servers with public, bearer, or OAuth authentication
   - Parallel runs, persistent traces, cancellation, and foreground progress
@@ -64,6 +65,15 @@
 ## 本 Fork 更新说明
 
 感谢原作者 [Taewan-P](https://github.com/Taewan-P) 开源 GPT Mobile。本项目在原作者项目的基础上独立维护，以下内容仅记录本 Fork 自身的更新，不代表原作者项目的版本变更。
+
+### 本次改进：xAI Grok
+
+新增 xAI Grok 作为正式平台，使用方式与现有平台一致。
+
+- 在添加平台时选择 Grok，填写 xAI API Key（密钥仍只保存在本机）
+- 默认接口地址为 `https://api.x.ai/v1/`，通过 OpenAI 兼容的 Chat Completions 流式接口对话
+- 默认模型为 `grok-4.7`，也可以改成其他 Grok 模型 ID。当前可选 ID 来自 xAI 公开文档：[Models](https://docs.x.ai/developers/models)
+- 启用后可在新建聊天时与其他平台一起勾选
 
 ### 本次改进：拍摄后 Google 风格裁剪
 
