@@ -41,11 +41,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chungjungsoo.gptmobile.R
-import dev.chungjungsoo.gptmobile.presentation.theme.frostedContainerColor
 import dev.chungjungsoo.gptmobile.data.ModelConstants
 import dev.chungjungsoo.gptmobile.data.database.entity.PlatformV2
 import dev.chungjungsoo.gptmobile.data.model.ClientType
 import dev.chungjungsoo.gptmobile.presentation.common.DestinationCard
+import dev.chungjungsoo.gptmobile.presentation.theme.frostedContainerColor
 import dev.chungjungsoo.gptmobile.presentation.ui.localmodel.LocalModelDownloadDialogHost
 import dev.chungjungsoo.gptmobile.presentation.ui.localmodel.rememberLocalModelDownloader
 import dev.chungjungsoo.gptmobile.presentation.ui.setup.LocalModelCatalogPicker
@@ -185,7 +185,22 @@ fun AddPlatformScreen(
                 if (clientType != ClientType.LITERT_LM) {
                     OutlinedTextField(value = apiUrl, onValueChange = { apiUrl = it }, label = { Text(stringResource(R.string.api_url)) }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp), singleLine = true)
                     OutlinedTextField(value = apiKey, onValueChange = { apiKey = it }, label = { Text(stringResource(R.string.api_key)) }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp), singleLine = true, visualTransformation = PasswordVisualTransformation(), supportingText = { Text(stringResource(R.string.api_key_supporting)) })
-                    OutlinedTextField(value = model, onValueChange = { model = it }, label = { Text(stringResource(R.string.model)) }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp), singleLine = true, supportingText = { Text(stringResource(R.string.model_supporting)) })
+                    OutlinedTextField(
+                        value = model,
+                        onValueChange = { model = it },
+                        label = { Text(stringResource(R.string.model)) },
+                        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                        singleLine = true,
+                        supportingText = {
+                            Text(
+                                if (clientType == ClientType.XAI) {
+                                    stringResource(R.string.model_examples_specific, ModelConstants.xaiModels.joinToString(", "))
+                                } else {
+                                    stringResource(R.string.model_supporting)
+                                }
+                            )
+                        }
+                    )
                     Row(modifier = Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(text = stringResource(R.string.extended_thinking), style = MaterialTheme.typography.bodyLarge)
@@ -269,6 +284,7 @@ private fun getClientTypeDescription(clientType: ClientType): String = when (cli
     ClientType.ANTHROPIC -> stringResource(R.string.client_type_anthropic_desc)
     ClientType.GOOGLE -> stringResource(R.string.client_type_google_desc)
     ClientType.GROQ -> stringResource(R.string.client_type_groq_desc)
+    ClientType.XAI -> stringResource(R.string.client_type_xai_desc)
     ClientType.OLLAMA -> stringResource(R.string.client_type_ollama_desc)
     ClientType.OPENROUTER -> stringResource(R.string.client_type_openrouter_desc)
     ClientType.CUSTOM -> stringResource(R.string.client_type_custom_desc)

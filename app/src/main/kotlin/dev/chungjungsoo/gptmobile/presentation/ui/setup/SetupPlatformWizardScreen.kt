@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chungjungsoo.gptmobile.R
+import dev.chungjungsoo.gptmobile.data.ModelConstants
 import dev.chungjungsoo.gptmobile.data.model.ClientType
 import dev.chungjungsoo.gptmobile.presentation.ui.localmodel.LocalModelDownloadDialogHost
 import dev.chungjungsoo.gptmobile.presentation.ui.localmodel.rememberLocalModelDownloader
@@ -168,6 +169,7 @@ fun SetupPlatformWizardScreen(
                         } else {
                             ModelStep(
                                 model = currentModel,
+                                examples = modelExamples(selectedClientType),
                                 onModelChange = setupViewModel::updateModel
                             )
                         }
@@ -486,6 +488,7 @@ private fun LocalModelStep(
 @Composable
 private fun ModelStep(
     model: String,
+    examples: String?,
     onModelChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -528,7 +531,11 @@ private fun ModelStep(
 
         // Examples
         Text(
-            text = stringResource(R.string.model_examples),
+            text = if (examples.isNullOrBlank()) {
+                stringResource(R.string.model_examples)
+            } else {
+                stringResource(R.string.model_examples_specific, examples)
+            },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -585,11 +592,17 @@ private fun WizardNavigationButtons(
     }
 }
 
+private fun modelExamples(clientType: ClientType?): String? = when (clientType) {
+    ClientType.XAI -> ModelConstants.xaiModels.joinToString(", ")
+    else -> null
+}
+
 private fun getApiHelpUrl(clientType: ClientType): String? = when (clientType) {
     ClientType.OPENAI -> "https://platform.openai.com/account/api-keys"
     ClientType.ANTHROPIC -> "https://console.anthropic.com/settings/keys"
     ClientType.GOOGLE -> "https://aistudio.google.com/app/apikey"
     ClientType.GROQ -> "https://console.groq.com/keys"
+    ClientType.XAI -> "https://console.x.ai/team/default/api-keys"
     ClientType.OLLAMA -> "https://ollama.com/blog/openai-compatibility"
     ClientType.OPENROUTER -> "https://openrouter.ai/keys"
     ClientType.CUSTOM -> null

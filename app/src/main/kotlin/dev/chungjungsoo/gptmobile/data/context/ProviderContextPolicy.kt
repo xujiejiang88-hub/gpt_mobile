@@ -45,7 +45,7 @@ data class ProviderContextPolicy(
                 )
             }
 
-            ClientType.OLLAMA, ClientType.OPENROUTER, ClientType.CUSTOM -> {
+            ClientType.XAI, ClientType.OLLAMA, ClientType.OPENROUTER, ClientType.CUSTOM -> {
                 ProviderContextPolicy(
                     recentTurnWindow = 6,
                     historicalImageTurnWindow = 0,

@@ -46,6 +46,11 @@ private val platformTypes = listOf(
         descriptionResId = R.string.google_description
     ),
     PlatformTypeInfo(
+        clientType = ClientType.XAI,
+        titleResId = R.string.xai,
+        descriptionResId = R.string.xai_description
+    ),
+    PlatformTypeInfo(
         clientType = ClientType.GROQ,
         titleResId = R.string.groq,
         descriptionResId = R.string.groq_description

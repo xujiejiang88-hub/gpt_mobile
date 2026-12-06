@@ -4,6 +4,7 @@ enum class ClientType {
     OPENAI,
     ANTHROPIC,
     GOOGLE,
+    XAI,
     GROQ,
     OPENROUTER,
     OLLAMA,

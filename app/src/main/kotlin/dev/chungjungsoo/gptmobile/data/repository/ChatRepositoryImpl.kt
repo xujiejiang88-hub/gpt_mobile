@@ -147,7 +147,7 @@ class ChatRepositoryImpl @Inject constructor(
             val session = when (platform.compatibleType) {
                 ClientType.OPENAI -> openAIResponsesAdapter.openSession(contextTurns, platform)
 
-                ClientType.GROQ, ClientType.OLLAMA, ClientType.OPENROUTER, ClientType.CUSTOM ->
+                ClientType.XAI, ClientType.GROQ, ClientType.OLLAMA, ClientType.OPENROUTER, ClientType.CUSTOM ->
                     openAICompatibleAdapter.openSession(contextTurns, platform)
 
                 ClientType.ANTHROPIC -> anthropicMessagesAdapter.openSession(contextTurns, platform)

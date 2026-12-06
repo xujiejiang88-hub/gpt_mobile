@@ -219,6 +219,8 @@
     <string name="groq_brand_text" translatable="false">Powered by Groq</string>
     <string name="groq" translatable="false">Groq</string>
     <string name="groq_description">Fast AI inference for openly-available models.</string>
+    <string name="xai" translatable="false">Grok</string>
+    <string name="xai_description">Grok models from xAI.</string>
     <string name="groq_api_key">Groq API Key</string>
     <string name="groq_api_help" translatable="false">https://console.groq.com/keys</string>
     <string name="options">Options</string>
@@ -276,6 +278,7 @@
     <string name="client_type_anthropic_desc">Anthropic Messages API</string>
     <string name="client_type_google_desc">Google Gemini Generative AI API</string>
     <string name="client_type_groq_desc">Groq OpenAI-compatible API</string>
+    <string name="client_type_xai_desc">xAI Grok via the OpenAI-compatible chat API</string>
     <string name="client_type_ollama_desc">Ollama OpenAI-compatible API</string>
     <string name="client_type_openrouter_desc">OpenRouter OpenAI-compatible API</string>
     <string name="client_type_custom_desc">Custom OpenAI-compatible endpoint</string>
@@ -335,6 +338,7 @@
     <string name="api_key_optional_note">API key is optional for local providers like Ollama</string>
     <string name="model_description">Enter the model identifier you want to use</string>
     <string name="model_examples">Examples: gpt-5.6, claude-sonnet-5, gemini-3.7-flash</string>
+    <string name="model_examples_specific">Examples: %1$s</string>
     <string name="back">Back</string>
     <string name="finish">Finish</string>
     <string name="openrouter" translatable="false">OpenRouter</string>
